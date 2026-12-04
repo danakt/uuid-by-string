@@ -87,7 +87,7 @@ describe('unit', () => {
   });
 
   test('should throw error while parsing uuid', () => {
-    expect(() => parseUuid('Lorem ipsum')).toThrowError();
+    expect(() => parseUuid('Lorem ipsum')).toThrow();
   });
 });
 
@@ -97,12 +97,12 @@ describe('integration', () => {
   });
 
   test('should throw error because of the wrong value', () => {
-    expect(() => generateUuid()).toThrowError();
+    expect(() => generateUuid()).toThrow();
   });
 
   test('should throw error because of the wrong version', () => {
-    expect(() => generateUuid('Hello', 1)).toThrowError();
-    expect(() => generateUuid('Hello', 'd3486ae9-136e-5856-bc42-212385ea7970', 1)).toThrowError();
+    expect(() => generateUuid('Hello', 1)).toThrow();
+    expect(() => generateUuid('Hello', 'd3486ae9-136e-5856-bc42-212385ea7970', 1)).toThrow();
   });
 
   test('should generate uuid v3 from string', () => {
