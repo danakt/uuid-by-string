@@ -1,9 +1,13 @@
 {
   "name": "uuid-by-string",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Generating uuid-hash from string",
   "main": "src/index.js",
   "typings": "index.d.ts",
+  "files": [
+    "src",
+    "index.d.ts"
+  ],
   "scripts": {
     "test": "jest",
     "lint": "eslint src",
