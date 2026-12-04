@@ -6,13 +6,17 @@ var sha1 = require('./sha1');
 var EMPTY_UINT8_ARRAY = new Uint8Array(0);
 
 /**
- * Generates the Name-Based UUID hashes v3 and v5 according to RFC-4122
- * https://tools.ietf.org/html/rfc4122#section-4.3
+ * Generates the Name-Based UUID v3 and v5.
+ *
+ * With a namespace, output is compliant with RFC 9562 (formerly RFC 4122).
+ * Without a namespace, only the name is hashed: this is not described by the
+ * RFC, but for v3 it matches Java's `UUID.nameUUIDFromBytes`.
+ * https://www.rfc-editor.org/rfc/rfc9562#section-5.3
  * @param {string} target Hashing target
- * @param {string} [namespace] Some name space within which generation occurs
- * @param {3|5} [version=5] Version of UUID. Available versions is 3 and 5
- * according to RFC-4122. The version is responsible for the hashing algorithm:
- * version 3 uses MD5, and version 5 uses SHA-1. Default is 5.
+ * @param {string} [namespace] Namespace UUID, e.g. `generateUuid.DNS`
+ * @param {3|5} [version=5] Version of UUID. Available versions are 3 and 5.
+ * The version is responsible for the hashing algorithm: version 3 uses MD5,
+ * and version 5 uses SHA-1. Default is 5.
  * @returns {string} UUID
  */
 function generateUuid(target, namespace, version) {

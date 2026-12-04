@@ -10,15 +10,15 @@ exports[`integration should generate uuid v3 from string 4`] = `"20b085c2-2e91-3
 
 exports[`integration should generate uuid v3 from string 5`] = `"34e58612-20fa-3978-bbe1-656b34ab2f2f"`;
 
-exports[`integration should generate uuid v3 from string with namespace 1`] = `"6d72c664-05f7-5ae7-8653-ee9ebed25b00"`;
+exports[`integration should generate uuid v3 from string with namespace 1`] = `"c9d82834-1d69-3199-81e0-ccf73cedd3b9"`;
 
-exports[`integration should generate uuid v3 from string with namespace 2`] = `"6c85afc9-ff2a-56d9-b451-75a825751bed"`;
+exports[`integration should generate uuid v3 from string with namespace 2`] = `"5928d9ca-9acd-3608-a6dc-24ebd0c49283"`;
 
-exports[`integration should generate uuid v3 from string with namespace 3`] = `"a359b647-73dd-52b9-ac27-6119382182db"`;
+exports[`integration should generate uuid v3 from string with namespace 3`] = `"254f8a36-7528-3566-87ee-55a1cfef1be2"`;
 
-exports[`integration should generate uuid v3 from string with namespace 4`] = `"a7928b1a-03e8-5a2e-adf9-dee22ea1d1d5"`;
+exports[`integration should generate uuid v3 from string with namespace 4`] = `"53fb63e9-0855-398e-b5e1-322bb5296c50"`;
 
-exports[`integration should generate uuid v3 from string with namespace 5`] = `"5daf5b6d-b5e8-5e22-96c4-71e0fd8c4540"`;
+exports[`integration should generate uuid v3 from string with namespace 5`] = `"d1c2812d-10d2-3cf4-9fa9-236cec2dd3cf"`;
 
 exports[`integration should generate uuid v5 from string 1`] = `"da39a3ee-5e6b-5b0d-b255-bfef95601890"`;
 

@@ -7,7 +7,7 @@
  * https://www.rfc-editor.org/rfc/rfc9562#section-5.3
  * @param {string} target Hashing target
  * @param {string} [namespace] Namespace UUID, e.g. `getUuidByString.DNS`
- * @param {3|5} [version=5] Version of UUID. Available versions is 3 and 5.
+ * @param {3|5} [version=5] Version of UUID. Available versions are 3 and 5.
  * The version is responsible for the hashing algorithm: version 3 uses MD5,
  * and version 5 uses SHA-1. Default is 5.
  * @returns {string} UUID

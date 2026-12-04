@@ -115,7 +115,7 @@ describe('integration', () => {
 
   test('should generate uuid v3 from string with namespace', () => {
     for (let i = 0; i < stringSamples.length; i++) {
-      const uuid = generateUuid(stringSamples[i], 'd3486ae9-136e-5856-bc42-212385ea7970');
+      const uuid = generateUuid(stringSamples[i], 'd3486ae9-136e-5856-bc42-212385ea7970', 3);
 
       expect(uuid).toMatchSnapshot();
     }
@@ -170,8 +170,8 @@ describe('namespaces', () => {
   });
 });
 
-describe('checker of speed of one generation', () => {
-  it('100k chars', () => {
-    generateUuid(longText);
+describe('long input', () => {
+  test('should handle 100k chars', () => {
+    expect(generateUuid(longText)).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   });
 });
