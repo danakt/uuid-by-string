@@ -142,6 +142,34 @@ describe('integration', () => {
   });
 });
 
+describe('namespaces', () => {
+  // Reference values: RFC 9562 and Python's `uuid` module
+  test('should export standard namespace constants', () => {
+    expect(generateUuid.NIL).toBe('00000000-0000-0000-0000-000000000000');
+    expect(generateUuid.DNS).toBe('6ba7b810-9dad-11d1-80b4-00c04fd430c8');
+    expect(generateUuid.URL).toBe('6ba7b811-9dad-11d1-80b4-00c04fd430c8');
+    expect(generateUuid.OID).toBe('6ba7b812-9dad-11d1-80b4-00c04fd430c8');
+    expect(generateUuid.X500).toBe('6ba7b814-9dad-11d1-80b4-00c04fd430c8');
+  });
+
+  test('should generate RFC-compliant uuid v3 with DNS namespace', () => {
+    expect(generateUuid('www.example.com', generateUuid.DNS, 3)).toBe('5df41881-3aed-3515-88a7-2f4a814cf09e');
+  });
+
+  test('should generate RFC-compliant uuid v5 with DNS namespace', () => {
+    expect(generateUuid('www.example.com', generateUuid.DNS, 5)).toBe('2ed6657d-e927-568b-95e1-2665a8aea6a2');
+  });
+
+  test('should generate RFC-compliant uuid with NIL namespace', () => {
+    expect(generateUuid('Hello world!', generateUuid.NIL, 3)).toBe('f7c44786-7e81-386b-a7a5-95ef58bcb389');
+    expect(generateUuid('Hello world!', generateUuid.NIL, 5)).toBe('ec74fa6c-5be6-5388-8cb3-d91001210130');
+  });
+
+  test('should differ between NIL namespace and no namespace', () => {
+    expect(generateUuid('Hello world!', generateUuid.NIL)).not.toBe(generateUuid('Hello world!'));
+  });
+});
+
 describe('checker of speed of one generation', () => {
   it('100k chars', () => {
     generateUuid(longText);
