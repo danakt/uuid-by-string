@@ -1,14 +1,14 @@
 const generateUuid = require('..');
 const {
   uint8ToHex,
-  md5Hash,
   stringToCharBuffer,
-  sha1Hash,
   hashToUuid,
   uint8ArrayToHex,
   validateUuid,
   parseUuid,
 } = require('../src/lib');
+const md5 = require('../src/md5');
+const sha1 = require('../src/sha1');
 const { longText } = require('./__mock__/longText');
 
 const stringSamples = [
@@ -50,13 +50,13 @@ describe('unit', () => {
 
   test('should generate valid md5 hash', () => {
     for (let i = 0; i < stringSamples.length; i++) {
-      expect(md5Hash(stringToCharBuffer(stringSamples[i]))).toMatchSnapshot();
+      expect(md5(stringToCharBuffer(stringSamples[i]))).toMatchSnapshot();
     }
   });
 
   test('should generate valid sha-1 hash', () => {
     for (let i = 0; i < stringSamples.length; i++) {
-      expect(sha1Hash(stringToCharBuffer(stringSamples[i]))).toMatchSnapshot();
+      expect(sha1(stringToCharBuffer(stringSamples[i]))).toMatchSnapshot();
     }
   });
 

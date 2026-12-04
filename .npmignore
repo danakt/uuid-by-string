@@ -3,3 +3,4 @@ coverage/
 LICENSE
 .travis.yml
 .gitignore
+eslint.config.js

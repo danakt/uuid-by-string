@@ -1,6 +1,3 @@
-var md5 = require('js-md5');
-var sha1 = require('js-sha1');
-
 /** List of hex digit for fast accessing by index */
 var HEX_DIGITS = '0123456789abcdef'.split('');
 
@@ -64,24 +61,6 @@ var stringToCharBuffer = function (str) {
   }
 
   return buffer;
-};
-
-/**
- * Generates MD5 hash from buffer
- * @param {Uint8Array} buf Buffer of char codes
- * @returns {Uint8Array} MD5 hash buffer
- */
-var md5Hash = function (buf) {
-  return new Uint8Array(md5.arrayBuffer(buf));
-};
-
-/**
- * Generates SHA-1 hash from buffer
- * @param {Uint8Array} buf Buffer of char codes
- * @returns {Uint8Array} SHA-1 hash buffer
- */
-var sha1Hash = function (buf) {
-  return new Uint8Array(sha1.arrayBuffer(buf));
 };
 
 /**
@@ -170,8 +149,6 @@ module.exports = {
   uint8ToHex: uint8ToHex,
   uint8ArrayToHex: uint8ArrayToHex,
   stringToCharBuffer: stringToCharBuffer,
-  md5Hash: md5Hash,
-  sha1Hash: sha1Hash,
   concatBuffers: concatBuffers,
   validateUuid: validateUuid,
   parseUuid: parseUuid,

@@ -39,10 +39,6 @@
       "src/**"
     ]
   },
-  "dependencies": {
-    "js-md5": "^0.7.3",
-    "js-sha1": "^0.6.0"
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",

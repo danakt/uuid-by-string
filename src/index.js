@@ -1,4 +1,6 @@
 var lib = require('./lib');
+var md5 = require('./md5');
+var sha1 = require('./sha1');
 
 /** Uin8Array with zero items */
 var EMPTY_UINT8_ARRAY = new Uint8Array(0);
@@ -38,7 +40,7 @@ function generateUuid(target, namespace, version) {
   var buffer = lib.concatBuffers(namespaceCharBuffer, targetCharBuffer);
 
   // Getting hash
-  var hash = version === 3 ? lib.md5Hash(buffer) : lib.sha1Hash(buffer);
+  var hash = version === 3 ? md5(buffer) : sha1(buffer);
 
   return lib.hashToUuid(hash, version);
 }
