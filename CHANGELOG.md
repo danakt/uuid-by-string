@@ -27,8 +27,9 @@
 
 ### Breaking changes
 
-- The `namespace` argument is now parsed as a UUID, as RFC 4122 requires. Previously it was hashed as plain text. Output for calls with a namespace has changed, and a namespace that is not a valid UUID now throws `TypeError: Invalid UUID`.
+- The `namespace` argument is now parsed as a UUID, as RFC 4122 requires. Previously it was hashed as plain text. Output for calls with a namespace has changed, and a namespace that is not a UUID of versions 1–5 now throws `TypeError: Invalid UUID`.
 - Strings are now encoded as UTF-8 before hashing. Previously, characters outside ASCII could produce the same UUID ([#19](https://github.com/danakt/uuid-by-string/issues/19)). Output for strings with any non-ASCII characters has changed. Output for ASCII strings without a namespace is unchanged.
+- Strings containing unpaired surrogates (e.g. `'\uD800'`) now throw `URIError`.
 
 ## Earlier versions
 
