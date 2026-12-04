@@ -6,7 +6,7 @@
   "typings": "index.d.ts",
   "scripts": {
     "test": "jest",
-    "lint": "eslint",
+    "lint": "eslint src",
     "prepublishOnly": "npm run lint && npm run test"
   },
   "repository": {
@@ -44,7 +44,9 @@
     "js-sha1": "^0.6.0"
   },
   "devDependencies": {
-    "eslint": "^8.23.0",
-    "jest": "^27.0.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2"
   }
 }
